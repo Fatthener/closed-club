@@ -1,0 +1,64 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-insert-users
+      author: konstantin
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: first_name
+                  value: Ivan
+              - column:
+                  name: last_name
+                  value: Petrov
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: first_name
+                  value: Anna
+              - column:
+                  name: last_name
+                  value: Smirnova
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: first_name
+                  value: Oleg
+              - column:
+                  name: last_name
+                  value: Sidorov
+
+  - changeSet:
+      id: 004-insert-codes
+      author: konstantin
+      changes:
+        - insert:
+            tableName: codes
+            columns:
+              - column:
+                  name: user_id
+                  valueNumeric: 1
+              - column:
+                  name: is_used
+                  valueBoolean: false
+        - insert:
+            tableName: codes
+            columns:
+              - column:
+                  name: user_id
+                  valueNumeric: 2
+              - column:
+                  name: is_used
+                  valueBoolean: false
+        - insert:
+            tableName: codes
+            columns:
+              - column:
+                  name: user_id
+                  valueNumeric: 3
+              - column:
+                  name: is_used
+                  valueBoolean: false
