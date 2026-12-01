@@ -44,10 +44,7 @@ public class ClubCodeService {
 
     @Transactional(readOnly = true)
     public List<ClubCodeResponse> getAll() {
-        return clubCodeRepository.findAll()
-                .stream()
-                .map(clubCodeMapper::toResponse)
-                .toList();
+        return clubCodeMapper.toResponseList(clubCodeRepository.findAll());
     }
 
     @Transactional(readOnly = true)
@@ -55,10 +52,7 @@ public class ClubCodeService {
         if (!userRepository.existsById(userId)) {
             throw new NotFoundUserException("Пользователь с id = " + userId + " не найден");
         }
-        return clubCodeRepository.findAllByUserId(userId)
-                .stream()
-                .map(clubCodeMapper::toResponse)
-                .toList();
+        return clubCodeMapper.toResponseList(clubCodeRepository.findAllByUserId(userId));
     }
 
     @Transactional

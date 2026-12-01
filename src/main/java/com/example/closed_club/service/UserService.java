@@ -2,15 +2,14 @@ package com.example.closed_club.service;
 import com.example.closed_club.dto.request.UserRequest;
 import com.example.closed_club.dto.response.UserResponse;
 import com.example.closed_club.entity.User;
-import com.example.closed_club.exception.UserHasCodesException;
 import com.example.closed_club.exception.NotFoundUserException;
+import com.example.closed_club.exception.UserHasCodesException;
 import com.example.closed_club.mapper.UserMapper;
 import com.example.closed_club.repository.ClubCodeRepository;
 import com.example.closed_club.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.List;
 
 @Service
@@ -37,9 +36,7 @@ public class UserService {
 
     @Transactional(readOnly = true)
     public List<UserResponse> getAll() {
-        return userRepository.findAll().stream()
-                .map(userMapper::toResponse)
-                .toList();
+        return userMapper.toResponseList(userRepository.findAll());
     }
 
     @Transactional

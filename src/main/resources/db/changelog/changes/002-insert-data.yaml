@@ -2,6 +2,12 @@ databaseChangeLog:
   - changeSet:
       id: 003-insert-users
       author: konstantin
+      comment: вставка пользователей
+      preConditions:
+        - onFail: MARK_RAN
+        - sqlCheck:
+            expectedResult: 0
+            sql: SELECT COUNT(*) FROM users
       changes:
         - insert:
             tableName: users
@@ -30,10 +36,19 @@ databaseChangeLog:
               - column:
                   name: last_name
                   value: Sidorov
+      rollback:
+        - delete:
+            tableName: users
 
   - changeSet:
       id: 004-insert-codes
       author: konstantin
+      comment: вставка кодов
+      preConditions:
+        - onFail: MARK_RAN
+        - sqlCheck:
+            expectedResult: 0
+            sql: SELECT COUNT(*) FROM codes
       changes:
         - insert:
             tableName: codes
@@ -62,3 +77,6 @@ databaseChangeLog:
               - column:
                   name: is_used
                   valueBoolean: false
+      rollback:
+        - delete:
+            tableName: codes
